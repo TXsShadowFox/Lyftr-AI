@@ -66,6 +66,7 @@ export function useChat() {
         const response = await sendChat({
           session_id: sessionId,
           message,
+          client_utc_offset_minutes: -new Date().getTimezoneOffset(),
           ...(options.promptTouched
             ? { system_prompt: options.systemPrompt }
             : {}),

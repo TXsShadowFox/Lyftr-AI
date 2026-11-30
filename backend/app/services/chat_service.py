@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
+from datetime import datetime, timedelta, timezone
 
 from app.config import Settings
 from app.database import Database
@@ -14,6 +16,7 @@ from app.services.llm_service import LLMService
 from app.utils import utc_now_iso
 
 logger = logging.getLogger(__name__)
+_CLOCK_QUESTION = re.compile(r"\b(?:today|tomorrow|yesterday|date|time|weekday|day of the week|current year|what year|what month)\b", re.IGNORECASE)
 
 
 class ChatService:
@@ -48,6 +51,7 @@ class ChatService:
             system_prompt=effective_prompt,
             history=history_rows,
             current_message=request.message,
+            clock_context=_clock_context(request.message, request.client_utc_offset_minutes),
         )
 
         result = self.llm_service.complete(llm_messages, simulate_failure_header)
@@ -103,6 +107,7 @@ def _build_llm_messages(
     system_prompt: str | None,
     history: list[MessageRow],
     current_message: str,
+    clock_context: str | None = None,
 ) -> list[dict[str, str]]:
     """The cache identity is the full LiteLLM message list.
 
@@ -112,11 +117,32 @@ def _build_llm_messages(
     """
 
     messages: list[dict[str, str]] = []
+    if clock_context:
+        messages.append({"role": "system", "content": clock_context})
     if system_prompt:
         messages.append({"role": "system", "content": system_prompt})
     messages.extend({"role": row.role, "content": row.content} for row in history)
     messages.append({"role": "user", "content": current_message})
     return messages
+
+
+def _clock_context(message: str, offset_minutes: int | None, now: datetime | None = None) -> str | None:
+    """Ground clock questions in request time; the minute is part of the cache key."""
+
+    if not _CLOCK_QUESTION.search(message):
+        return None
+    utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(second=0, microsecond=0)
+    context = f"Authoritative current date and time (at request): {utc:%A, %B %d, %Y, %H:%M} UTC. "
+    if offset_minutes is not None:
+        local = utc + timedelta(minutes=offset_minutes)
+        sign = "+" if offset_minutes >= 0 else "-"
+        hours, minutes = divmod(abs(offset_minutes), 60)
+        context += f"User's local date and time: {local:%A, %B %d, %Y, %H:%M} (UTC{sign}{hours:02d}:{minutes:02d}). "
+    context += ("Use these values for date/time questions, including follow-ups. "
+                "Correct any conflicting earlier assistant answer in the conversation. "
+                "Never infer the current clock from training data. If a named time zone is needed, "
+                "ask for it; a UTC offset alone is not a geographic zone.")
+    return context
 
 
 def _parse_metadata(raw: str | None) -> ChatMetadata | None:

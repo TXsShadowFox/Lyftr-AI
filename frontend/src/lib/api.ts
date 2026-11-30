@@ -77,6 +77,7 @@ export interface ChatRequestPayload {
   session_id: string;
   message: string;
   system_prompt?: string;
+  client_utc_offset_minutes?: number;
 }
 
 export function fetchHealth(): Promise<HealthResponse> {

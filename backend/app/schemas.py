@@ -15,6 +15,8 @@ class ChatRequest(BaseModel):
     session_id: str
     message: str
     system_prompt: str | None = None
+    # Minutes east of UTC, supplied by the browser when available.
+    client_utc_offset_minutes: int | None = Field(default=None, ge=-720, le=840)
 
     @field_validator("session_id", mode="after")
     @classmethod

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { UiMessage } from "../types";
 import { AssistantMeta } from "./AssistantMeta";
+import { MessageText } from "./MessageText";
 
 function UserMessage({ message }: { message: Extract<UiMessage, { role: "user" }> }) {
   return (
@@ -49,9 +50,7 @@ function AssistantMessage({
         </span>
       </div>
 
-      <div className="mt-4 whitespace-pre-wrap break-words text-[15px] leading-7 text-ink/90">
-        {message.content}
-      </div>
+      <div className="mt-4"><MessageText content={message.content} /></div>
 
       <AssistantMeta metadata={message.metadata} />
     </article>
