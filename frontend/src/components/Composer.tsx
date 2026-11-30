@@ -30,17 +30,17 @@ export function Composer({ value, onChange, onSubmit, isSending }: ComposerProps
   };
 
   return (
-    <div className="shrink-0 border-t border-line bg-canvas/95 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur">
+    <div className="shrink-0 bg-canvas/40 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
       <form
         onSubmit={(event) => {
           event.preventDefault();
           submit();
         }}
       >
-        <div className="border border-line bg-surface/60 transition focus-within:border-line-strong">
-          <div className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-2xs uppercase tracking-[0.14em]">
-            <label htmlFor="chat-input" className="text-faint">
-              Message
+        <div className="rage-glass overflow-hidden rounded-[22px] transition focus-within:border-accent/50 focus-within:shadow-[0_0_30px_rgba(190,36,54,.1)]">
+          <div className="flex items-center justify-between px-4 pt-3 text-xs">
+            <label htmlFor="chat-input" className="font-medium text-muted">
+              Message LYFTR AI
             </label>
             <span className={tooLong ? "text-danger" : "text-faint"}>
               {trimmedLength} / 4000
@@ -70,10 +70,10 @@ export function Composer({ value, onChange, onSubmit, isSending }: ComposerProps
             className="block max-h-[168px] min-h-[56px] w-full resize-none bg-transparent px-4 py-3 text-[15px] leading-7 text-ink placeholder:text-faint/80 focus:outline-none"
           />
 
-          <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2">
+          <div className="flex items-center justify-between gap-3 border-t border-line/60 px-3 py-2">
             <span
               id="composer-hint"
-              className="hidden font-mono text-2xs uppercase tracking-[0.08em] text-faint sm:inline"
+              className="hidden text-xs text-faint sm:inline"
             >
               Enter to send · Shift+Enter for a new line
             </span>
@@ -84,7 +84,7 @@ export function Composer({ value, onChange, onSubmit, isSending }: ComposerProps
               type="submit"
               data-testid="send-button"
               disabled={!canSend}
-              className="inline-flex h-8 shrink-0 items-center gap-2 bg-ink px-3 font-mono text-2xs uppercase tracking-[0.12em] text-canvas transition hover:bg-white disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-faint"
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-ink px-4 text-xs font-semibold text-canvas transition hover:bg-[#efc9cc] disabled:cursor-not-allowed disabled:bg-surface-strong disabled:text-faint"
               aria-label="Send message"
             >
               {isSending ? (
@@ -98,7 +98,7 @@ export function Composer({ value, onChange, onSubmit, isSending }: ComposerProps
         </div>
       </form>
 
-      <div className="mt-2 flex items-center justify-center gap-2 font-mono text-2xs uppercase tracking-[0.1em] text-faint">
+      <div className="mt-2 flex items-center justify-center gap-2 text-[10px] text-faint">
         <span>Failover</span>
         <span className="text-line-strong">·</span>
         <span>Cache aware</span>

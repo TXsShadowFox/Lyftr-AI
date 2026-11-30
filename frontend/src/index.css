@@ -14,7 +14,7 @@
   }
 
   html {
-    background-color: #0c0c0c;
+    background-color: #0d090a;
   }
 
   body {
@@ -24,13 +24,13 @@
   }
 
   ::selection {
-    background: rgba(107, 143, 255, 0.28);
+    background: rgba(235, 90, 101, 0.3);
     color: #fafafa;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2e2e2e transparent;
+    scrollbar-color: #35272a transparent;
   }
 
   *::-webkit-scrollbar {
@@ -43,8 +43,8 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #2e2e2e;
-    border: 2px solid #0c0c0c;
+    background: #35272a;
+    border: 2px solid #0d090a;
     border-radius: 999px;
   }
 
@@ -56,13 +56,24 @@
   }
 
   :focus-visible {
-    outline: 2px solid #6b8fff;
+    outline: 2px solid #eb5a65;
     outline-offset: 2px;
   }
 
   textarea:focus-visible {
     outline: none;
   }
+}
+
+.rage-atmosphere {
+  background-image: radial-gradient(ellipse 52% 42% at 51% 0%, rgba(123, 23, 33, .2), transparent 80%),
+    radial-gradient(ellipse 35% 40% at 90% 88%, rgba(98, 23, 32, .11), transparent 85%);
+}
+
+.rage-glass {
+  background: rgba(25, 18, 19, .76);
+  border: 1px solid rgba(255, 222, 226, .09);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .13);
 }
 
 @media (prefers-reduced-motion: reduce) {

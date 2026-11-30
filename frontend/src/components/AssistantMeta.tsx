@@ -12,11 +12,11 @@ function MetaItem({
   className?: string;
 }) {
   return (
-    <div className="flex min-w-0 items-baseline gap-2 border-r border-line px-3 py-2 last:border-r-0">
-      <dt className="shrink-0 font-mono text-2xs uppercase tracking-[0.1em] text-faint">
+    <div className="flex min-w-0 items-baseline gap-2 rounded-full border border-line bg-surface/60 px-2.5 py-1.5">
+      <dt className="shrink-0 text-[10px] text-faint">
         {label}
       </dt>
-      <dd className={`min-w-0 truncate font-mono text-2xs ${className}`}>
+      <dd className={`min-w-0 truncate font-mono text-[10px] ${className}`}>
         {children}
       </dd>
     </div>
@@ -27,7 +27,7 @@ export function AssistantMeta({ metadata }: { metadata: ChatMetadata }) {
   const isCache = metadata.resolution_source === "LLM_CACHE";
 
   return (
-    <dl className="mt-4 flex flex-wrap border-y border-line bg-surface/20 font-mono text-2xs">
+    <dl className="mt-5 flex flex-wrap gap-1.5">
       <MetaItem
         label="Source"
         className={isCache ? "text-success" : "text-accent"}

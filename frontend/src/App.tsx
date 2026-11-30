@@ -131,7 +131,7 @@ export default function App() {
   const sendOptions = { systemPrompt, promptTouched };
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-canvas">
+    <div className="rage-atmosphere flex h-dvh overflow-hidden bg-canvas">
       <Sidebar
         open={sidebarOpen}
         desktopCollapsed={desktopCollapsed}

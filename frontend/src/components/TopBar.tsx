@@ -22,12 +22,12 @@ export function TopBar({
   onNewSession,
 }: TopBarProps) {
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-canvas/90 px-4 backdrop-blur lg:px-6">
+    <header className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line/60 bg-canvas/40 px-4 backdrop-blur lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onToggleSidebar}
-          className="inline-flex h-8 w-8 items-center justify-center border border-line text-body transition hover:border-line-strong hover:text-ink"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-body transition hover:border-accent/40 hover:text-ink"
           aria-label={isSidebarOpen ? "Collapse sidebar" : "Open navigation"}
           title={isSidebarOpen ? "Hide sidebar" : "Show sidebar"}
           aria-controls="app-sidebar"
@@ -38,23 +38,23 @@ export function TopBar({
             <PanelLeftOpen size={15} strokeWidth={1.75} />
           )}
         </button>
-        <div className="flex min-w-0 items-center gap-2 font-mono text-2xs uppercase tracking-[0.14em]">
-          <span className="whitespace-nowrap text-muted">LYFTR AI</span>
-          <span className="hidden text-line-strong sm:inline">/</span>
-          <span className="hidden truncate text-ink sm:inline">Conversation</span>
+        <div className="flex min-w-0 items-center gap-2 text-sm font-semibold tracking-tight">
+          <span className="whitespace-nowrap text-ink">lyftr<span className="text-accent">:ai</span></span>
+          <span className="hidden text-faint sm:inline">/</span>
+          <span className="hidden truncate font-normal text-muted sm:inline">Chat</span>
         </div>
       </div>
 
       <div className="flex shrink-0 items-center gap-3 sm:gap-5">
         <StatusChip state={health} />
-        <span className="hidden font-mono text-2xs uppercase tracking-[0.12em] text-faint md:inline">
+        <span className="hidden font-mono text-[10px] text-faint md:inline">
           Session {shortSessionId(sessionId)}
         </span>
         <button
           type="button"
           onClick={onNewSession}
           disabled={isSending}
-          className="inline-flex h-8 items-center gap-2 border border-line px-2.5 font-mono text-2xs uppercase tracking-[0.12em] text-body transition hover:border-line-strong hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 items-center gap-2 rounded-full bg-ink px-3 text-xs font-semibold text-canvas transition hover:bg-[#efc9cc] disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="Start a new session"
         >
           <Plus size={13} strokeWidth={2} />

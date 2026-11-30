@@ -82,21 +82,21 @@ export function Sidebar({
     <aside
       id="app-sidebar"
       aria-label="Session navigation"
-      className={`fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col border-r border-line bg-panel transition-[margin,transform] duration-200 ease-out lg:static lg:z-auto lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-40 flex w-[264px] shrink-0 flex-col border-r border-line/60 bg-panel/95 transition-[margin,transform] duration-200 ease-out lg:static lg:z-auto lg:translate-x-0 ${
         open ? "translate-x-0" : "-translate-x-full"
       } ${
         desktopCollapsed ? "lg:-ml-[264px]" : "lg:ml-0"
       }`}
     >
       <div className="flex h-full min-h-0 flex-col overflow-y-auto">
-        <div className="flex items-center justify-between border-b border-line px-5 py-5">
+        <div className="flex items-center justify-between border-b border-line/60 px-5 py-5">
           <div className="flex items-center gap-3">
             <BrandMark />
             <div>
-              <div className="font-mono text-sm font-medium tracking-[0.16em] text-ink">
-                LYFTR AI
+              <div className="text-base font-semibold tracking-tight text-ink">
+                lyftr<span className="text-accent">:ai</span>
               </div>
-              <div className="mt-0.5 text-2xs text-muted">
+              <div className="mt-0.5 text-[10px] text-muted">
                 Reliable AI. Every Response.
               </div>
             </div>
@@ -104,7 +104,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center border border-line text-body transition hover:border-line-strong hover:text-ink"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-body transition hover:border-accent/40 hover:text-ink"
             aria-label="Close navigation"
             title="Hide sidebar"
           >
@@ -114,11 +114,11 @@ export function Sidebar({
         </div>
 
         <div className="px-5 py-5">
-          <div className="mb-3 font-mono text-2xs uppercase tracking-[0.18em] text-faint">
+          <div className="mb-3 text-xs font-medium text-faint">
             Navigation
           </div>
           <nav className="space-y-px" aria-label="Primary">
-            <div className="flex items-center gap-3 border-l-2 border-accent bg-surface/70 py-2.5 pl-3 pr-2">
+            <div className="flex items-center gap-3 rounded-xl border border-accent/20 bg-accent/10 py-2.5 pl-3 pr-2">
               <span className="font-mono text-2xs text-accent">01</span>
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink">
                 Conversation
@@ -128,7 +128,7 @@ export function Sidebar({
               type="button"
               onClick={onNewSession}
               disabled={isSending}
-              className="flex w-full items-center gap-3 border-l-2 border-transparent py-2.5 pl-3 pr-2 text-left transition hover:border-line-strong hover:bg-surface/40 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center gap-3 rounded-xl border border-transparent py-2.5 pl-3 pr-2 text-left transition hover:border-line hover:bg-surface/60 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span className="font-mono text-2xs text-faint">02</span>
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-body">
@@ -140,7 +140,7 @@ export function Sidebar({
               href={`${API_BASE_URL}/docs`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 border-l-2 border-transparent py-2.5 pl-3 pr-2 transition hover:border-line-strong hover:bg-surface/40"
+              className="flex items-center gap-3 rounded-xl border border-transparent py-2.5 pl-3 pr-2 transition hover:border-line hover:bg-surface/60"
             >
               <span className="font-mono text-2xs text-faint">03</span>
               <span className="font-mono text-xs uppercase tracking-[0.1em] text-body">
@@ -155,7 +155,7 @@ export function Sidebar({
           </nav>
         </div>
 
-        <div className="border-t border-line px-5 py-5">
+        <div className="border-t border-line/60 px-5 py-5">
           <div className="mb-3 font-mono text-2xs uppercase tracking-[0.18em] text-faint">
             Session
           </div>
@@ -226,7 +226,7 @@ export function Sidebar({
           </div>
         </div>
 
-        <div className="border-t border-line px-5 py-5">
+        <div className="border-t border-line/60 px-5 py-5">
           <div className="mb-2 flex items-center justify-between">
             <label
               htmlFor="system-prompt"
@@ -250,7 +250,7 @@ export function Sidebar({
             rows={4}
             maxLength={8000}
             placeholder="Set a tone, role, or constraint for this session…"
-            className="block w-full resize-y border border-line bg-canvas px-3 py-2.5 font-mono text-xs leading-5 text-body placeholder:text-faint/70 focus:border-line-strong focus:outline-none"
+            className="block w-full resize-y rounded-xl border border-line bg-canvas/70 px-3 py-2.5 text-xs leading-5 text-body placeholder:text-faint/70 focus:border-accent/50 focus:outline-none"
           />
           <div className="mt-2 flex items-center justify-between font-mono text-2xs text-faint">
             <span>Applied to this session</span>
@@ -258,7 +258,7 @@ export function Sidebar({
           </div>
         </div>
 
-        <div className="mt-auto border-t border-line px-5 py-4">
+        <div className="mt-auto border-t border-line/60 px-5 py-4">
           <div className="flex items-center justify-between">
             <StatusChip state={health} compact />
             <button
