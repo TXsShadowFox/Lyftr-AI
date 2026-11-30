@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 
 from app.config import Settings
 from app.database import Database
@@ -20,8 +21,17 @@ class ChatService:
         self.settings = settings
         self.database = database
         self.llm_service = llm_service
+        # FastAPI runs sync routes on worker threads. Serialize turns for the
+        # same session so a second request cannot read stale history while the
+        # first one is still waiting for the provider.
+        self._session_locks = tuple(threading.Lock() for _ in range(64))
 
     def chat(self, request: ChatRequest, simulate_failure_header: str | None) -> ChatResponse:
+        lock = self._session_locks[hash(request.session_id) % len(self._session_locks)]
+        with lock:
+            return self._chat_serialized(request, simulate_failure_header)
+
+    def _chat_serialized(self, request: ChatRequest, simulate_failure_header: str | None) -> ChatResponse:
         request_started_at = utc_now_iso()
 
         session_row, history_rows = self.database.get_conversation(request.session_id)

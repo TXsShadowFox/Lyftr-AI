@@ -23,6 +23,13 @@ export class ApiError extends Error {
   }
 }
 
+export class RequestTimeoutError extends Error {
+  constructor() {
+    super("The request timed out");
+    this.name = "RequestTimeoutError";
+  }
+}
+
 async function request<T>(
   path: string,
   init: RequestInit,
@@ -56,6 +63,11 @@ async function request<T>(
     }
 
     return body as T;
+  } catch (error) {
+    if (controller.signal.aborted) {
+      throw new RequestTimeoutError();
+    }
+    throw error;
   } finally {
     window.clearTimeout(timeout);
   }
@@ -141,11 +153,8 @@ export function describeApiError(error: unknown): string {
     return `The request failed (HTTP ${error.status}). Your message was not saved.`;
   }
 
-  if (
-    error instanceof DOMException &&
-    (error.name === "AbortError" || error.name === "TimeoutError")
-  ) {
-    return "The request timed out. Your message was not saved. Please try again.";
+  if (error instanceof RequestTimeoutError) {
+    return "The request timed out. It may still finish on the server. Check this session's history before sending the message again.";
   }
 
   return `Could not reach the LYFTR AI API at ${API_BASE_URL}. Check that the backend is running.`;

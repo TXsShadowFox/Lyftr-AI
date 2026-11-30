@@ -2,7 +2,7 @@ export function createSessionId(): string {
   const random =
     globalThis.crypto?.randomUUID?.() ??
     Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
-  return `s-${random.replace(/-/g, "").slice(0, 12)}`;
+  return `s-${random.replace(/-/g, "")}`;
 }
 
 export function shortSessionId(sessionId: string): string {

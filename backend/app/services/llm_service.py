@@ -124,6 +124,7 @@ class LLMService:
                     api_key=key.value,
                     cache_controls=cache_controls,
                 )
+                actual_model = kwargs["model"]
 
                 try:
                     response = self._completion(**kwargs)
@@ -144,7 +145,7 @@ class LLMService:
                         )
                         return LLMResult(
                             reply=reply,
-                            model=target_model,
+                            model=actual_model,
                             latency_ms=latency_ms,
                             input_tokens=input_tokens,
                             output_tokens=output_tokens,
@@ -162,7 +163,7 @@ class LLMService:
                     )
                     return LLMResult(
                         reply=reply,
-                        model=target_model,
+                        model=actual_model,
                         latency_ms=latency_ms,
                         input_tokens=input_tokens,
                         output_tokens=output_tokens,

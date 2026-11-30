@@ -177,6 +177,7 @@ export default function App() {
                     ? () => chat.retry(sendOptions)
                     : undefined
                 }
+                onCheckStatus={chat.canCheckStatus && !chat.isSending ? () => void chat.checkStatus() : undefined}
                 onDismiss={chat.dismissError}
               />
             ) : null}

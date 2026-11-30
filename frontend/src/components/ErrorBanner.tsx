@@ -3,16 +3,18 @@ import { AlertTriangle, RotateCcw, X } from "lucide-react";
 export function ErrorBanner({
   message,
   onRetry,
+  onCheckStatus,
   onDismiss,
 }: {
   message: string;
   onRetry?: () => void;
+  onCheckStatus?: () => void;
   onDismiss: () => void;
 }) {
   return (
     <div
       role="alert"
-      className="mt-4 flex items-start gap-3 border border-danger/35 bg-danger/5 px-4 py-3"
+      className="mt-4 flex flex-wrap items-start gap-3 rounded-xl border border-danger/35 bg-danger/5 px-4 py-3"
     >
       <AlertTriangle
         size={15}
@@ -33,6 +35,12 @@ export function ErrorBanner({
         >
           <RotateCcw size={11} strokeWidth={1.75} />
           Retry
+        </button>
+      ) : null}
+      {onCheckStatus ? (
+        <button type="button" onClick={onCheckStatus}
+          className="inline-flex h-7 shrink-0 items-center rounded-full border border-line px-2.5 text-xs text-ink hover:border-accent/50">
+          Check status
         </button>
       ) : null}
       <button
